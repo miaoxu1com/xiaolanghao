@@ -6,7 +6,7 @@
 patch:
   # corrector.lua 默认会清空候选的拼音注释；这里让它保留，
   # tone_hint.lua 才能读到雾凇词库给出的「正确无调读音」并加上声调
-  translator/keep_comments: true
+  # translator/keep_comments: true   # 暂时停用：配套的 tone_hint.lua 缺失，保留注释会露出无调拼音
 
   # 在方案选单最后加一个开关（第一项「带调标注」是默认状态）
   switches:
@@ -40,7 +40,7 @@ patch:
     - simplifier@traditionalize
     - lua_filter@*search@radical_pinyin
     - uniquifier
-    - lua_filter@*tone_hint
+    # - lua_filter@*tone_hint   # 暂时停用：缺少 lua/tone_hint.lua，会导致候选无法生成
 
   # ---- 可选微调 ----
   # 注释样式，{comment} 是带调拼音占位符，例如 "〔{comment}〕" 或 "({comment})"
